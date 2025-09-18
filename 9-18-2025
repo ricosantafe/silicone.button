@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silicone Coating Advisory</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Roboto', sans-serif; background: #f0f4f8; color: #333; line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Header */
+    header {
+        background: linear-gradient(90deg, #005a87, #00a4cc);
+        color: #fff;
+        padding: 50px 20px;
+        text-align: center;
+        animation: fadeIn 1s ease-out;
+    }
+    header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+    header p { font-size: 1.1rem; }
+
+    /* Main Content */
+    main {
+        max-width: 800px;
+        margin: -40px auto 40px;
+        padding: 30px;
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        animation: slideUp 1s ease-out;
+    }
+    main p { margin-bottom: 20px; }
+    .important {
+        font-weight: 700;
+        color: #d9534f;
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+    .important svg { margin-right: 10px; }
+
+    /* Collapsible Buttons */
+    .collapsible {
+        background-color: #f0f4f8;
+        color: #005a87;
+        cursor: pointer;
+        padding: 12px 20px;
+        width: 100%;
+        border: none;
+        text-align: center; /* Center text */
+        font-size: 1rem;
+        font-weight: 700; /* Bold */
+        border-radius: 8px;
+        transition: background 0.3s, color 0.3s;
+        margin-bottom: 10px;
+    }
+    .collapsible:hover { background-color: #d0e7f3; }
+
+    .collapsible.active {
+        color: #d9534f; /* red when expanded */
+    }
+
+    .content {
+        padding: 0 20px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-out;
+        background-color: #f9f9f9;
+        border-radius: 0 0 8px 8px;
+        margin-bottom: 20px;
+    }
+
+    /* Button */
+    .contact-btn {
+        display: block;
+        background: #d9534f; /* red color */
+        color: #fff;
+        padding: 12px 25px;
+        border-radius: 8px;
+        font-weight: 500;
+        text-align: center;
+        margin: 20px auto 0; /* center horizontally */
+        transition: 0.3s;
+    }
+    .contact-btn:hover { background: #c12e2e; transform: scale(1.05); }
+
+    /* Alert Box */
+    .alert {
+        background: #ffe3e3;
+        border-left: 5px solid #d9534f;
+        padding: 15px 20px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    /* Footer */
+    footer {
+        text-align: center;
+        padding: 20px;
+        font-size: 0.9rem;
+        color: #777;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Silicone Coating Advisory</h1>
+    <p>Your trusted New Mexico roofing guidance</p>
+</header>
+
+<main>
+    <p>We’re certified silicone coating experts (GacoFlex S-20 Level 1 and GE Qualified Installers).</p>
+    <p>While we’ve done this work before, we no longer offer silicone coatings—these systems just don’t hold up well in New Mexico’s climate.</p>
+    
+    <div class="alert">
+        <div class="important">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#d9534f" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 0 8 8A8.01 8.01 0 0 0 8 0zm0 12a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm.93-6.588-1 3a.5.5 0 0 1-.948 0l-1-3A.5.5 0 0 1 6 5.5h4a.5.5 0 0 1 .43.912z"/></svg>
+            Important: Any coating installation requires a building permit.
+        </div>
+        <p>Contact CID at <a href="tel:505XXX-XXXX">(505-XXX-XXXX)</a> to follow the rules.</p>
+    </div>
+
+    <button class="collapsible">Why not hire unlicensed contractors?</button>
+    <div class="content">
+        <p>Unlicensed contractors may promise weekend work and lower prices, but skipping permits or inspections can lead to major issues and expensive repairs down the line.</p>
+    </div>
+
+    <button class="collapsible">Bottom Line Advice</button>
+    <div class="content">
+        <p>Always hire licensed professionals who follow proper permit and inspection procedures. This ensures safe, reliable, and long-lasting results.</p>
+    </div>
+
+    <a href="tel:505XXX-XXXX" class="contact-btn">Contact CID</a>
+</main>
+
+<footer>
+    &copy; 2025 Roofing Advisory | New Mexico
+</footer>
+
+<script>
+    // Collapsible logic
+    const collapsibles = document.querySelectorAll('.collapsible');
+    collapsibles.forEach(btn => {
+        btn.addEventListener('click', function() {
+            this.classList.toggle('active'); // adds red when expanded
+            const content = this.nextElementSibling;
+            if(content.style.maxHeight) {
+                content.style.maxHeight = null;
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
